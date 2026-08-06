@@ -174,6 +174,7 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       { text: '笔记', link: '/notes/' },
+      { text: '套餐模板', link: '/notes/产品知识/联通 5G/09-套餐模板工具' },
     ],
     
     sidebar: {

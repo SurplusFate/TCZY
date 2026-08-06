@@ -1,0 +1,232 @@
+/* ===== 公共样式（云卡 / 融合共用） ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+    --table-font-size: 26px;
+    --slogan-font-size: 48px;
+    --brand: #D70F2D;
+}
+body {
+    font-family: "Microsoft YaHei", sans-serif;
+    background: #e0e0e0;
+}
+/* ===== 横版 A4 页面 ===== */
+.page {
+    width: 297mm;
+    min-height: 210mm;
+    background: #fff;
+    font-family: 'Microsoft YaHei', sans-serif;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.page-inner {
+    padding: 4mm 8mm 10mm;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+@media print {
+    @page {
+        size: 297mm 210mm landscape;
+        margin: 0;
+    }
+    html, body {
+        margin: 0; padding: 0;
+        background: #fff;
+    }
+    .no-print { display: none !important; }
+    [contenteditable] { outline: none !important; }
+    .page {
+        width: 297mm;
+        height: 210mm;
+        min-height: 210mm;
+        overflow: hidden;
+    }
+}
+/* 头部 */
+.page-header {
+    background: var(--brand);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2mm 6mm;
+    gap: 8px;
+    font-weight: bold;
+}
+.page-header .logo-wrap {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.page-header .logo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+/* logo 替换按钮（仅屏幕显示） */
+.logo-replace-btn {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    background: #fff;
+    color: var(--brand);
+    border: 1px solid var(--brand);
+    border-radius: 4px;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    line-height: 1;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+.logo-wrap:hover .logo-replace-btn { display: flex; }
+.logo-replace-btn:hover { background: var(--brand); color: #fff; }
+/* logo 大小输入框（仅屏幕显示） */
+.logo-size-input {
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 52px;
+    height: 18px;
+    display: none;
+    z-index: 10;
+    text-align: center;
+    font-size: 12px;
+    border: 1px solid var(--brand);
+    border-radius: 4px;
+}
+.logo-wrap:hover .logo-size-input { display: block; }
+.page-header .title {
+    letter-spacing: 2px; line-height: 1.1; flex: 1;
+    font-size: 30px; min-width: 0;
+}
+.page-header .subtitle { font-size: 18px; white-space: nowrap; }
+/* 标语 */
+.banner {
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    color: #333;
+    border-bottom: 3px solid var(--brand);
+    padding: 0;
+    margin: 3mm 0 2mm;
+    letter-spacing: 2px;
+}
+.banner .hl { color: var(--brand); font-size: 32px; }
+/* 表格 */
+.plan-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 3px solid var(--brand);
+    font-size: var(--table-font-size);
+    table-layout: fixed;
+    flex: 1;
+}
+.plan-table th, .plan-table td {
+    border: 2px solid var(--brand);
+    padding: 8px 4px;
+    text-align: center;
+    vertical-align: middle;
+    height: auto;
+    word-break: break-word;
+}
+.plan-table th {
+    background: var(--brand);
+    color: #fff;
+    font-weight: bold;
+    font-size: var(--table-font-size);
+}
+/* 提示语 */
+.tip-container {
+    width: 100%;
+    background: #fff8f8;
+    border-bottom: 2px dashed var(--brand);
+    padding: 4px 0;
+    margin: 3mm 0 0;
+    text-align: center;
+}
+/* 核心标语 */
+.slogan-main {
+    text-align: center;
+    margin: 4mm 0 0;
+}
+.slogan-main .text {
+    font-size: var(--slogan-font-size);
+    font-weight: bold;
+    color: var(--brand);
+    letter-spacing: 2px;
+    line-height: 1.1;
+}
+/* 页脚 */
+.page-footer {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    text-align: center;
+    font-size: 15px;
+    color: #333;
+    padding: 2mm 0;
+    border-top: 2px solid #eee;
+    margin: 0 8mm;
+    background: #f9f9f9;
+}
+.version-tag {
+    position: absolute;
+    right: 2mm;
+    bottom: 1mm;
+    font-size: 11px;
+    color: #999;
+    font-family: monospace;
+}
+/* 编辑控件 */
+[contenteditable="true"]:hover { outline: 1px dashed rgba(215,15,45,.5); outline-offset: 2px; }
+[contenteditable="true"]:focus { outline: 2px solid var(--brand); outline-offset: 2px; }
+.toolbar {
+    position: fixed; top: 12px; right: 12px; z-index: 9999;
+    display: flex; gap: 8px; align-items: center;
+    background: #fff; border: 1px solid var(--brand); border-radius: 8px;
+    padding: 6px 10px; box-shadow: 0 4px 14px rgba(0,0,0,.12); font-size: 13px;
+}
+.toolbar .hint { color: #666; }
+.tool-btn {
+    background: var(--brand); color: #fff; border: none;
+    padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.tool-btn:hover { opacity: .9; }
+.row-ops { display: flex; flex-direction: row; gap: 3px; align-items: center; justify-content: center; }
+.ins-btn {
+    background: #fff; color: #1a8a3a; border: 1px solid #1a8a3a;
+    border-radius: 6px; width: 28px; height: 28px; font-size: 14px; cursor: pointer; line-height: 1;
+}
+.ins-btn:hover { background: #1a8a3a; color: #fff; }
+.del-btn {
+    background: #fff; color: var(--brand); border: 1px solid var(--brand);
+    border-radius: 6px; width: 28px; height: 28px; font-size: 14px; cursor: pointer; line-height: 1;
+}
+.del-btn:hover { background: var(--brand); color: #fff; }
+.add-row-btn {
+    width: 100%; background: #fff8f8; color: var(--brand);
+    border: 2px dashed var(--brand); border-radius: 8px;
+    padding: 6px; font-size: 16px; cursor: pointer; margin-top: 3mm;
+}
+.add-row-btn:hover { background: #fff0f0; }
+@media screen and (max-width: 1200px) {
+    body { background: #fff; }
+    .page { width: 100%; min-height: 100vh; }
+    .page-header .title { font-size: 22px; }
+    .page-header .subtitle { font-size: 14px; }
+    .banner { font-size: 22px; }
+    .banner .hl { font-size: 24px; }
+    .plan-table { font-size: 16px; }
+    .plan-table th { font-size: 16px; }
+    .plan-table th, .plan-table td { height: 11mm; }
+    .slogan-main .text { font-size: 28px; }
+}

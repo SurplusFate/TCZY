@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>中国联通 5G 云卡套餐 - 模板（可编辑）</title>
+    <link rel="stylesheet" href="../common/common.css" />
+    <style>
+        :root { --table-font-size: 26px; --slogan-font-size: 48px; }
+    </style>
+</head>
+<body data-page-key="yunka">
+    <div class="toolbar no-print">
+        <span class="hint">点击文字可直接编辑 · ↑↓× 增删表格行 · 自动保存</span>
+        <button class="tool-btn" onclick="resetState()">↺ 重置</button>
+        <button class="tool-btn" onclick="window.print()">🖨 打印 / 保存PDF</button>
+    </div>
+    <div class="page">
+        <div class="page-inner">
+            <!-- 头部 -->
+            <div class="page-header">
+                <div class="logo-wrap" style="width: 56px; height: 56px;">
+                    <img src="../images/redlogo.png" alt="中国联通" onclick="replaceLogo(this)" />
+                    <button class="logo-replace-btn no-print" onclick="replaceLogo(this)" title="替换Logo">📂</button>
+                    <input type="number" class="logo-size-input no-print" min="20" max="200" value="56" onchange="adjustLogoSize(this)" title="Logo大小(px)" />
+                </div>
+                <div contenteditable="true" class="title">5G 流量王云卡套餐</div>
+                <div contenteditable="true" class="subtitle">智慧家庭 · 一人缴费全家共享</div>
+            </div>
+            <!-- 标语 -->
+            <div contenteditable="true" class="banner">
+                5G <span class="hl">流量王云卡</span> · 一人缴费全家共享
+            </div>
+            <!-- 表格 -->
+            <table class="plan-table" id="planTable">
+                <thead>
+                    <tr>
+                        <th contenteditable="true" style="width: 22%;">月费(元)</th>
+                        <th contenteditable="true" style="width: 24%;">语音(分钟)</th>
+                        <th contenteditable="true" style="width: 26%;">国内流量(GB)</th>
+                        <th contenteditable="true" style="width: 28%;">套内成员数量</th>
+                        <th class="no-print" style="width: 10%;">操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td contenteditable="true">79</td>
+                        <td contenteditable="true">600分钟</td>
+                        <td contenteditable="true">60GB+</td>
+                        <td contenteditable="true">1+1</td>
+                        <td class="no-print"><div class="row-ops"><button class="ins-btn" onclick="insertRowAbove(this)" title="上方插入">↑</button><button class="ins-btn" onclick="insertRow(this)" title="下方插入">↓</button><button class="del-btn" onclick="delRow(this)" title="删除此行">×</button></div></td>
+                    </tr>
+                    <tr>
+                        <td contenteditable="true">99</td>
+                        <td contenteditable="true">700分钟</td>
+                        <td contenteditable="true">70GB+</td>
+                        <td contenteditable="true">1+2</td>
+                        <td class="no-print"><div class="row-ops"><button class="ins-btn" onclick="insertRowAbove(this)" title="上方插入">↑</button><button class="ins-btn" onclick="insertRow(this)" title="下方插入">↓</button><button class="del-btn" onclick="delRow(this)" title="删除此行">×</button></div></td>
+                    </tr>
+                    <tr>
+                        <td contenteditable="true">129</td>
+                        <td contenteditable="true">800分钟</td>
+                        <td contenteditable="true">100GB+</td>
+                        <td contenteditable="true">1+2</td>
+                        <td class="no-print"><div class="row-ops"><button class="ins-btn" onclick="insertRowAbove(this)" title="上方插入">↑</button><button class="ins-btn" onclick="insertRow(this)" title="下方插入">↓</button><button class="del-btn" onclick="delRow(this)" title="删除此行">×</button></div></td>
+                    </tr>
+                    <tr>
+                        <td contenteditable="true">159</td>
+                        <td contenteditable="true">1000分钟</td>
+                        <td contenteditable="true">140GB+</td>
+                        <td contenteditable="true">1+2</td>
+                        <td class="no-print"><div class="row-ops"><button class="ins-btn" onclick="insertRowAbove(this)" title="上方插入">↑</button><button class="ins-btn" onclick="insertRow(this)" title="下方插入">↓</button><button class="del-btn" onclick="delRow(this)" title="删除此行">×</button></div></td>
+                    </tr>
+                    <tr>
+                        <td contenteditable="true">199</td>
+                        <td contenteditable="true">1200分钟</td>
+                        <td contenteditable="true">180GB+</td>
+                        <td contenteditable="true">1+2</td>
+                        <td class="no-print"><div class="row-ops"><button class="ins-btn" onclick="insertRowAbove(this)" title="上方插入">↑</button><button class="ins-btn" onclick="insertRow(this)" title="下方插入">↓</button><button class="del-btn" onclick="delRow(this)" title="删除此行">×</button></div></td>
+                    </tr>
+                </tbody>
+            </table>
+            <button class="add-row-btn no-print" onclick="addRow()">＋ 添加套餐行</button>
+            <!-- 提示语 -->
+            <div class="tip-container">
+                <p contenteditable="true" style="font-size: 18px; color: #333; margin: 0; padding: 0; line-height: 1.5;">
+                    成员保持活跃可额外赠送 20G/月/位
+                </p>
+            </div>
+            <!-- 核心标语 -->
+            <div class="slogan-main">
+                <span class="text" contenteditable="true">一人缴费 · 全家共享</span>
+            </div>
+        </div>
+        <!-- 页脚 -->
+        <div contenteditable="true" class="page-footer">
+            <strong>信号满格 · 全国通用 · 高速5G</strong> | <span style="color: #D70F2D; font-weight: bold;">客服热线：10010</span>
+            <span class="version-tag" contenteditable="true">v2.1.1</span>
+        </div>
+    </div>
+    <script src="../common/common.js"></script>
+</body>
+</html>
