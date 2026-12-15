@@ -156,7 +156,7 @@ export default defineConfig({
   base: '/TCZY/',
   title: '首页',
   ignoreDeadLinks: true,    // ← 忽略死链接检查
-  description: '通信产品知识、企业文化与培训资料手册',
+  description: '工作与学习资料库，收录业务知识、企业文化与培训资料',
   lang: 'zh-CN',
   cleanUrls: true,
 

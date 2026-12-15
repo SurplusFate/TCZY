@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: "我的笔记"
-  text: "通信产品知识手册"
+  text: "工作与学习资料库"
   tagline: 记录 · 整理 · 分享
   actions:
     - theme: brand
@@ -15,8 +15,8 @@ hero:
 
 features:
   - icon: 📚
-    title: 产品知识
-    details: 联通 5G 产品手册，从号码规则到业务办理
+    title: 业务知识
+    details: 联通 5G 产品手册与套餐工具，从号码规则到业务办理
   - icon: 🏢
     title: 企业文化
     details: 新人手册与组长手册，快速了解公司与团队
