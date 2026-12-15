@@ -156,7 +156,7 @@ export default defineConfig({
   base: '/TCZY/',
   title: '首页',
   ignoreDeadLinks: true,    // ← 忽略死链接检查
-  description: '基于 Obsidian 的知识库',
+  description: '通信产品知识、企业文化与培训资料手册',
   lang: 'zh-CN',
   cleanUrls: true,
 
